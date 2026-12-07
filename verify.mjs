@@ -86,7 +86,7 @@ verify()
       console.error('Verification FAILED.');
       process.exit(1);
     }
-    console.log('\nSOLIDWORKS 2025 MCP verification PASSED!');
+    console.log('\nSOLIDWORKS MCP verification PASSED!');
   })
   .catch(err => {
     console.error(err);

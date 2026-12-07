@@ -1,11 +1,11 @@
 {
-  "name": "solidworks-2025-mcp",
+  "name": "solidworks-mcp",
   "version": "1.0.0",
-  "description": "Zero-dependency MCP (Model Context Protocol) server for SOLIDWORKS 2025 using early-bound C# .NET Interop COM automation, supporting parametric modeling, DFM draft workflows, STEP/STL export, and C# CAD scripting.",
+  "description": "Zero-dependency MCP (Model Context Protocol) server for SOLIDWORKS (2022-2025) using early-bound C# .NET Interop COM automation, supporting parametric modeling, DFM draft workflows, STEP/STL export, and C# CAD scripting.",
   "type": "module",
   "main": "server.mjs",
   "bin": {
-    "solidworks-2025-mcp": "./server.mjs"
+    "solidworks-mcp": "./server.mjs"
   },
   "scripts": {
     "start": "node server.mjs",
@@ -27,7 +27,7 @@
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "https://github.com/luckboy0214-tech/solidworks-2025-mcp.git"
+    "url": "https://github.com/luckboy0214-tech/solidworks-mcp.git"
   },
   "engines": {
     "node": ">=18.0.0"

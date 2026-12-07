@@ -79,7 +79,7 @@ async function runSwCom(payload, timeoutMs = 45000) {
 }
 
 const server = new McpStdioServer({
-  name: 'solidworks-2025-mcp',
+  name: 'solidworks-mcp',
   version: '1.0.0',
   instructions:
     'SOLIDWORKS 2025 MCP server powered by early-bound C# .NET Primary Interop Assemblies (SolidWorks.Interop.sldworks.dll). ' +

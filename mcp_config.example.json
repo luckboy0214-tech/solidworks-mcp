@@ -1,9 +1,9 @@
 {
   "mcpServers": {
-    "solidworks-2025": {
+    "solidworks-mcp": {
       "command": "node",
       "args": [
-        "C:\\path\\to\\solidworks-2025-mcp\\server.mjs"
+        "C:\\path\\to\\solidworks-mcp\\server.mjs"
       ],
       "env": {
         "SOLIDWORKS_DIR": "C:\\Program Files\\SOLIDWORKS Corp\\SOLIDWORKS",

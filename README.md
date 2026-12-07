@@ -1,6 +1,6 @@
-# SOLIDWORKS 2025 MCP Server (`solidworks-2025-mcp`)
+# SOLIDWORKS MCP Server (`solidworks-mcp`)
 
-> **Zero-dependency Model Context Protocol (MCP) server for SOLIDWORKS 2025** — powered by early-bound C# `.NET Primary Interop Assemblies` (`SolidWorks.Interop.sldworks.dll`) for fast, rock-solid 3D parametric modeling, injection-molding DFM automation, assembly inspection, STEP/STL exchange, and live C# CAD scripting directly from AI agents (Antigravity, Claude Desktop, Cursor, etc.).
+> **Zero-dependency Model Context Protocol (MCP) server for SOLIDWORKS (2022–2025)** — powered by early-bound C# `.NET Primary Interop Assemblies` (`SolidWorks.Interop.sldworks.dll`) for fast, rock-solid 3D parametric modeling, injection-molding DFM automation, assembly inspection, STEP/STL exchange, and live C# CAD scripting directly from AI agents (Antigravity, Claude Desktop, Cursor, etc.).
 
 [![MCP Protocol](https://img.shields.io/badge/MCP-2024--11--05%20%7C%202025--03--26-blue)](https://modelcontextprotocol.io)
 [![Node.js](https://img.shields.io/badge/Node.js-%3E%3D18.0-339933?logo=node.js&logoColor=white)](https://nodejs.org)
@@ -17,7 +17,7 @@
 - **全语言界面兼容**：通过特征树 `RefPlane` 索引自动定位标准基准面，完美兼容**简体中文版**（前视/上视/右视基准面）与**英文版**（Front/Top/Right Plane）SOLIDWORKS。
 - **毫米/角度友好接口**：MCP 工具统一使用 `mm` / `deg`，底层自动完成 SOLIDWORKS API 的 SI 国际单位（米 / 弧度）转换。
 - **支持动态编译执行 C# (`.cs`) 复杂建模脚本**：除传统 `.swp` VBA 宏外，`run_macro` 工具支持直接运行原生 `.cs` SOLIDWORKS API 脚本，一键生成多特征注塑拔模外壳、加强筋、止口、滑块开孔与工程实体。
-- **ECAD ↔ MCAD 协同就绪**：支持直接导入 Altium Designer / KiCad 导出的 `.STEP/.STP` 3D 电路板，并一键导出 `.STEP` / `.STL` / `.IGES` / `.DXF` / `.PDF` 及高清视口预览图。
+- **ECAD ↔ MCAD 协同就绪**：支持直接导入 Altium Designer / KiCad 导出的 `.STEP/.STP` 3D 电路板，并一键导出 `.STEP` / `.STL` / `.IGES` / `.DXF` / `.PDF` 及高清视口预览图；可与兄弟仓库 [**`altium-designer-mcp`**](https://github.com/luckboy0214-tech/altium-designer-mcp) 无缝联动实现机电一体化设计。
 
 ---
 
@@ -58,8 +58,8 @@ flowchart LR
 ### 1. 克隆仓库
 
 ```bash
-git clone https://github.com/luckboy0214-tech/solidworks-2025-mcp.git
-cd solidworks-2025-mcp
+git clone https://github.com/luckboy0214-tech/solidworks-mcp.git
+cd solidworks-mcp
 ```
 
 ### 2. 本地自检（验证 MCP 协议握手与环境路径）
@@ -70,7 +70,7 @@ npm run verify
 node verify.mjs
 ```
 
-输出 `SOLIDWORKS 2025 MCP verification PASSED!` 且 `toolCount: 14` 即表示就绪。
+输出 `SOLIDWORKS MCP verification PASSED!` 且 `toolCount: 14` 即表示就绪。
 
 ### 3. 接入 AI 客户端
 
@@ -79,10 +79,10 @@ node verify.mjs
 ```json
 {
   "mcpServers": {
-    "solidworks-2025": {
+    "solidworks-mcp": {
       "command": "node",
       "args": [
-        "C:\\path\\to\\solidworks-2025-mcp\\server.mjs"
+        "C:\\path\\to\\solidworks-mcp\\server.mjs"
       ],
       "env": {
         "SOLIDWORKS_DIR": "D:\\SOLIDWORKS Corp\\SOLIDWORKS",
@@ -145,14 +145,14 @@ namespace MyCadScripts
 ```
 
 然后向 AI 下达指令：
-> 调用 `solidworks-2025` 的 `run_macro`，执行 `examples\PowerBankDfmDraftBuilder.cs` 中的 `PowerBankDfmCad.InjectionDraftPowerBankBuilder.Build`。
+> 调用 `solidworks-mcp` 的 `run_macro`，执行 `examples\PowerBankDfmDraftBuilder.cs` 中的 `PowerBankDfmCad.InjectionDraftPowerBankBuilder.Build`。
 
 ---
 
 ## 目录结构
 
 ```text
-solidworks-2025-mcp/
+solidworks-mcp/
 ├── server.mjs                          # MCP Stdio 服务入口（14 工具 + 1 资源）
 ├── lib/
 │   └── mcp-stdio.mjs                   # 零依赖 MCP JSON-RPC 2.0 运行时

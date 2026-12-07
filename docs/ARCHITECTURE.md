@@ -1,6 +1,6 @@
-# SOLIDWORKS 2025 MCP 架构设计详解
+# SOLIDWORKS MCP (`solidworks-mcp`) 架构设计详解
 
-本文档说明 `solidworks-2025-mcp` 在 Windows 平台实现高稳定、低延迟 SOLIDWORKS 2025 自动化的核心技术决策。
+本文档说明 `solidworks-mcp` 在 Windows 平台实现高稳定、低延迟 SOLIDWORKS (2022–2025) 自动化的核心技术决策。
 
 ---
 
