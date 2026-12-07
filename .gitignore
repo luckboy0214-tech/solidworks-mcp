@@ -1,0 +1,10 @@
+node_modules/
+*.log
+*.tmp
+*.bak
+~$*.SLDPRT
+~$*.SLDASM
+~$*.SLDDRW
+.DS_Store
+Thumbs.db
+output/
