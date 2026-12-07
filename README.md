@@ -149,6 +149,18 @@ namespace MyCadScripts
 
 ---
 
+## 内置通用 Agent Skill（`solidworks-cad-workflow`）
+
+本仓库内置了一套适用于**任意机械/结构项目**的通用工作流 Skill：[`skills/solidworks-cad-workflow/`](skills/solidworks-cad-workflow/SKILL.md)，让 AI 像资深结构工程师一样工作：
+
+- **分步骤边聊边确认**：调用前按轮次确认外形尺寸、制造工艺（注塑拔模 / 3D 打印 / CNC / 钣金）与安规要求，绝不瞎猜参数，也不一次性甩长表单；
+- **内置 DFM 工艺速查表**：[`references/dfm-manufacturing-rules.md`](skills/solidworks-cad-workflow/references/dfm-manufacturing-rules.md)（注塑 `1°/1.5°` 拔模、筋厚比、M1.6–M3 自攻底孔表、3D 打印与 CNC 公差）；
+- **内置 C# Interop 稳健范式**：[`references/sw-api-patterns.md`](skills/solidworks-cad-workflow/references/sw-api-patterns.md) + 建模后强制几何与多视角视觉双质检。
+
+**安装 Skill 到全局（跨所有项目通用）**：将 `skills/solidworks-cad-workflow/` 复制到 `~/.agents/skills/`（或项目内 `.agents/skills/`）即可被 Antigravity / Claude Code / Codex / Cursor 等 Agent 自动识别。
+
+---
+
 ## 目录结构
 
 ```text
@@ -159,6 +171,12 @@ solidworks-mcp/
 ├── scripts/
 │   ├── sw_com.ps1                      # PowerShell COM 启动器（自动编译缓存 DLL + .cs 脚本引擎）
 │   └── SwBridge.cs                     # 原生 C# 早期绑定 SOLIDWORKS Interop 桥接实现
+├── skills/
+│   └── solidworks-cad-workflow/        # 通用三维结构设计与 DFM 建模 Agent Skill
+│       ├── SKILL.md
+│       └── references/
+│           ├── dfm-manufacturing-rules.md
+│           └── sw-api-patterns.md
 ├── examples/
 │   └── PowerBankDfmDraftBuilder.cs     # 10,000mAh 安规充电宝注塑 DFM（1.0°/1.5°拔模）完整建模脚本
 ├── docs/
